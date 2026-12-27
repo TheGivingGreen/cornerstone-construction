@@ -1,0 +1,71 @@
+# Decap CMS settings. Setup steps are in README.md, under "Blog editor login".
+backend:
+  name: github
+  repo: TheGivingGreen/cornerstone-construction
+  branch: main
+  commit_messages:
+    create: 'Blog: add "{{slug}}"'
+    update: 'Blog: update "{{slug}}"'
+    delete: 'Blog: delete "{{slug}}"'
+
+# Lets a developer run the editor on their own machine with: npx decap-server
+local_backend: true
+
+site_url: https://cornerstone.construction
+display_url: https://cornerstone.construction
+media_folder: public/images/blog
+public_folder: /images/blog
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: content/blog
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{fields.slug}}'
+    preview_path: 'blog/{{fields.slug}}'
+    summary: '{{title}} ({{status}})'
+    sortable_fields: [publishedDate, title]
+    view_filters:
+      - { label: Drafts, field: status, pattern: draft }
+      - { label: Published, field: status, pattern: published }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: slug
+        label: Web address
+        widget: string
+        hint: 'Lowercase words joined by hyphens, such as spring-roof-checklist. Do not change it after publishing.'
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers and hyphens only']
+      - name: status
+        label: Status
+        widget: select
+        default: draft
+        options:
+          - { label: 'Draft (hidden)', value: draft }
+          - { label: 'Published (live)', value: published }
+      - { name: excerpt, label: Short summary, widget: text, hint: 'One or two sentences shown on the blog page.' }
+      - name: category
+        label: Category
+        widget: select
+        options: ['Roofing', 'Storm & Water Damage', 'Remodeling', 'Commercial', 'Outdoor & Site Work', 'Home Improvement Tips']
+      - { name: coverImage, label: Cover image, widget: image, required: false, choose_url: false }
+      - name: coverImageAlt
+        label: Cover image description
+        widget: string
+        required: false
+        hint: 'Describe the photo for people who cannot see it.'
+      - name: metaDescription
+        label: SEO description
+        widget: text
+        required: false
+        hint: 'What Google shows under the title. Aim for 120 to 155 characters.'
+      - { name: author, label: Author, widget: string, default: Cornerstone Construction }
+      - { name: publishedDate, label: Published date, widget: datetime }
+      - { name: updatedDate, label: Updated date, widget: datetime, required: false, default: '' }
+      - { name: body, label: Article, widget: markdown }

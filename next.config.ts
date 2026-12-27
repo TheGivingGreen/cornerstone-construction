@@ -1,0 +1,65 @@
+import type { NextConfig } from 'next';
+
+const isDev = process.env.NODE_ENV === 'development';
+
+/**
+ * CONTEXT is set by Netlify at build time ("production", "deploy-preview", "branch-deploy").
+ * Anything else, including a local build, counts as non production.
+ */
+const deployContext = process.env.CONTEXT ?? 'local';
+const isProduction = deployContext === 'production';
+
+const callrail = process.env.CALLRAIL_ENABLED === 'true';
+
+// Static pages cannot carry a per request nonce, so inline scripts from Next.js must be allowed.
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://www.googletagmanager.com${callrail ? ' https://cdn.callrail.com https://js.callrail.com' : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com",
+  "font-src 'self'",
+  `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com${callrail ? ' https://*.callrail.com' : ''}`,
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join('; ');
+
+const config: NextConfig = {
+  poweredByHeader: false,
+  // Deploy settings are fixed at build time so static pages and API routes always agree.
+  env: {
+    DEPLOY_CONTEXT: deployContext,
+    FEATURE_SARAH: process.env.FEATURE_SARAH || String(!isProduction),
+    FEATURE_DAMAGE_ANALYZER: process.env.FEATURE_DAMAGE_ANALYZER || String(!isProduction),
+    CALLRAIL_ENABLED: String(callrail),
+    SHOW_DRAFTS: process.env.SHOW_DRAFTS === 'true' && !isProduction ? 'true' : 'false',
+  },
+  images: { formats: ['image/avif', 'image/webp'] },
+  outputFileTracingIncludes: { '/api/chat': ['./lib/sarah-prompt.md'] },
+  async rewrites() {
+    return [{ source: '/admin', destination: '/admin/index.html' }];
+  },
+  async headers() {
+    const everywhere = [
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'Permissions-Policy', value: 'geolocation=(), microphone=()' },
+      ...(isProduction ? [] : [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]),
+    ];
+    return [
+      { source: '/:path*', headers: everywhere },
+      {
+        // Decap CMS manages its own scripts and GitHub login popup.
+        source: '/((?!admin).*)',
+        headers: [
+          { key: 'Content-Security-Policy', value: csp },
+          { key: 'X-Frame-Options', value: 'DENY' },
+        ],
+      },
+      { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    ];
+  },
+};
+
+export default config;
