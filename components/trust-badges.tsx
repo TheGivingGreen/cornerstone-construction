@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from './image';
 import { SectionHeading } from './sections';
 
 const badges = [

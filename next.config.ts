@@ -2,12 +2,16 @@ import type { NextConfig } from 'next';
 
 const isDev = process.env.NODE_ENV === 'development';
 
+/** The static visual preview on GitHub Pages. See .github/workflows/pages.yml. */
+const isPages = process.env.GITHUB_PAGES === 'true';
+const pagesPath = '/cornerstone-construction';
+
 /**
  * CONTEXT is set by Netlify at build time ("production", "deploy-preview", "branch-deploy").
  * Netlify calls every deploy of main "production", even on a temporary address, so the
  * site only counts as live once SITE_LIVE is also "true". Until then it stays noindex.
  */
-const deployContext = process.env.CONTEXT === 'production' && process.env.SITE_LIVE !== 'true' ? 'prelaunch' : (process.env.CONTEXT ?? 'local');
+const deployContext = isPages ? 'github-pages' : process.env.CONTEXT === 'production' && process.env.SITE_LIVE !== 'true' ? 'prelaunch' : (process.env.CONTEXT ?? 'local');
 const isProduction = deployContext === 'production';
 
 const callrail = process.env.CALLRAIL_ENABLED === 'true';
@@ -35,6 +39,7 @@ const config: NextConfig = {
     FEATURE_DAMAGE_ANALYZER: process.env.FEATURE_DAMAGE_ANALYZER || String(!isProduction),
     CALLRAIL_ENABLED: String(callrail),
     SHOW_DRAFTS: process.env.SHOW_DRAFTS === 'true' && !isProduction ? 'true' : 'false',
+    BASE_PATH: '',
   },
   images: { formats: ['image/avif', 'image/webp'] },
   outputFileTracingIncludes: { '/api/chat': ['./lib/sarah-prompt.md'] },
@@ -63,4 +68,27 @@ const config: NextConfig = {
   },
 };
 
-export default config;
+/**
+ * GitHub Pages serves plain files, so this build has no server. Limiting page files to .tsx
+ * leaves out the .ts routes: the API, sitemap, robots and manifest. Response headers and
+ * rewrites do not exist there either, so noindex comes from the meta tag in app/layout.tsx.
+ */
+const pagesConfig: NextConfig = {
+  poweredByHeader: false,
+  output: 'export',
+  basePath: pagesPath,
+  trailingSlash: true,
+  pageExtensions: ['tsx'],
+  images: { unoptimized: true },
+  env: {
+    DEPLOY_CONTEXT: deployContext,
+    NEXT_PUBLIC_SITE_URL: `https://thegivinggreen.github.io${pagesPath}`,
+    BASE_PATH: pagesPath,
+    FEATURE_SARAH: 'false',
+    FEATURE_DAMAGE_ANALYZER: 'false',
+    CALLRAIL_ENABLED: 'false',
+    SHOW_DRAFTS: 'false',
+  },
+};
+
+export default isPages ? pagesConfig : config;

@@ -1,12 +1,13 @@
 import type { ComponentProps } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { withBasePath } from '@/lib/base-path';
 import { business } from '@/lib/business';
 
 /** Blog bodies, written by the Cornerstone team. Raw HTML is never rendered. */
 export function ArticleMarkdown({ children }: { children: string }) {
   return (
-    <ReactMarkdown remarkPlugins={[remarkGfm]} urlTransform={(url) => (/^(https?:|mailto:|tel:|\/|#)/i.test(url) ? url : '')}>
+    <ReactMarkdown remarkPlugins={[remarkGfm]} urlTransform={(url) => (/^(https?:|mailto:|tel:|\/|#)/i.test(url) ? withBasePath(url) : '')}>
       {children}
     </ReactMarkdown>
   );

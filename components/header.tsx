@@ -18,7 +18,7 @@ const pages: Item[] = [
 const linkClass = 'rounded font-medium text-white transition-colors hover:text-teal-300 aria-[current=page]:text-teal-300';
 
 export function Header({ services }: { services: Item[] }) {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/(.)\/$/, '$1');
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);

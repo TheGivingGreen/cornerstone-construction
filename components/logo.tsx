@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from './image';
 import { business } from '@/lib/business';
 
 /** The original logo, shown in white for navy backgrounds. */

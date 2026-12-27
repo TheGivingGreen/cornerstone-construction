@@ -9,6 +9,7 @@
     "dev": "next dev",
     "prebuild": "npm run lint && npm run typecheck",
     "build": "next build",
+    "build:pages": "GITHUB_PAGES=true next build && rm -rf out/admin out/llms.txt",
     "start": "next start",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",

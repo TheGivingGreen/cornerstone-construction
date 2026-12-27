@@ -1,5 +1,5 @@
 import { ArrowRight, Phone } from 'lucide-react';
-import Image from 'next/image';
+import Image from './image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { business } from '@/lib/business';

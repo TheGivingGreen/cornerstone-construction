@@ -1,5 +1,5 @@
 import { ArrowRight, CalendarClock, Check, ClipboardCheck, FileText, Hammer, Handshake, HardHat, MapPin, Search, ShieldCheck, CloudRain } from 'lucide-react';
-import Image from 'next/image';
+import Image from '@/components/image';
 import Link from 'next/link';
 import { DamageAnalyzer } from '@/components/damage-analyzer';
 import { BrandPanel, CallButton, CtaSection, EmergencyBanner, PhotoHero, QuoteButton, SectionHeading } from '@/components/sections';

@@ -58,6 +58,18 @@ Every setting is listed in [.env.example](.env.example). On Netlify, add them un
 | `NEXT_PUBLIC_GA_ID` | Google Analytics | Loads on production only |
 | `CALLRAIL_ENABLED` | CallRail tracking | Off unless `true` |
 
+## Preview on GitHub Pages
+
+Every push to `main` publishes a look and feel copy of the site to https://thegivinggreen.github.io/cornerstone-construction/. It is plain files with no server, so the quote form is disabled and Sarah, the photo assessment, analytics and the blog editor are left out. Search engines are asked not to index it, but anyone with the link can open it.
+
+To turn it on, once:
+
+1. In the repository's **Settings > General**, make `main` the default branch. GitHub only lets the default branch publish at first.
+2. In **Settings > Pages**, set **Source** to **GitHub Actions**. A private repository needs a paid GitHub plan for this.
+3. In **Actions**, open the latest **GitHub Pages preview** run and choose **Re-run all jobs**.
+
+To build it on your computer, run `npm run build:pages`. The files go in `out`. The normal build is not affected.
+
 ## Netlify
 
 1. In Netlify, choose **Add new project > Import an existing project** and pick this repository. The build settings come from `netlify.toml`.

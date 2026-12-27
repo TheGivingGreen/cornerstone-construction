@@ -21,6 +21,7 @@ Next.js App Router site for Cornerstone Construction. TypeScript, Tailwind CSS 4
 - Cornerstone is not a public adjuster. Never say it negotiates claims, deals with insurers for the owner, or covers deductibles.
 - Do not edit the text of `app/privacy` or `app/sms-terms`, or the footer disclaimer, without a legal review.
 - Only use images Cornerstone owns or has licensed, stored in `public/`. No hotlinks.
+- Import images from `components/image.tsx`, not `next/image`, or they break in the GitHub Pages preview.
 - Keys stay on the server. Render AI output with `AiMarkdown` only.
 - The site must build and show its pages with no keys set.
 
@@ -28,6 +29,7 @@ Next.js App Router site for Cornerstone Construction. TypeScript, Tailwind CSS 4
 
 ```bash
 npm run build
+npm run build:pages
 npm test
 ```
 

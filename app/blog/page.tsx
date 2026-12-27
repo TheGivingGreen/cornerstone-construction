@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/image';
 import Link from 'next/link';
 import { BrandPanel, CtaSection } from '@/components/sections';
 import { formatDate, getPosts } from '@/lib/blog';
