@@ -119,6 +119,14 @@ describe('quote form', () => {
     vi.stubEnv('RESEND_API_KEY', '');
     expect((await post(quote())).status).toBe(503);
   });
+
+  it('sends nothing before launch unless testing is switched on', async () => {
+    vi.stubEnv('DEPLOY_CONTEXT', 'prelaunch');
+    expect((await post(quote())).status).toBe(503);
+    expect(fetchMock).not.toHaveBeenCalled();
+    vi.stubEnv('EMAIL_TEST', 'true');
+    expect((await post(quote())).status).toBe(200);
+  });
 });
 
 describe("Sarah's leads", () => {

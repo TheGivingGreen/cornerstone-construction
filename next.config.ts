@@ -4,9 +4,10 @@ const isDev = process.env.NODE_ENV === 'development';
 
 /**
  * CONTEXT is set by Netlify at build time ("production", "deploy-preview", "branch-deploy").
- * Anything else, including a local build, counts as non production.
+ * Netlify calls every deploy of main "production", even on a temporary address, so the
+ * site only counts as live once SITE_LIVE is also "true". Until then it stays noindex.
  */
-const deployContext = process.env.CONTEXT ?? 'local';
+const deployContext = process.env.CONTEXT === 'production' && process.env.SITE_LIVE !== 'true' ? 'prelaunch' : (process.env.CONTEXT ?? 'local');
 const isProduction = deployContext === 'production';
 
 const callrail = process.env.CALLRAIL_ENABLED === 'true';

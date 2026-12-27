@@ -1,7 +1,12 @@
 import 'server-only';
 import Anthropic from '@anthropic-ai/sdk';
 
-export const aiConfigured = () => Boolean(process.env.ANTHROPIC_API_KEY);
+/**
+ * Needs Cornerstone's own key. Without one, Netlify's AI Gateway fills in its key and address,
+ * which bills the Netlify team and does not support the request options used here.
+ */
+export const aiConfigured = () =>
+  Boolean(process.env.ANTHROPIC_API_KEY) && !(process.env.NETLIFY_AI_GATEWAY_KEY && process.env.ANTHROPIC_BASE_URL);
 
 let client: Anthropic | undefined;
 export const anthropic = () => (client ??= new Anthropic({ timeout: 50_000, maxRetries: 1 }));

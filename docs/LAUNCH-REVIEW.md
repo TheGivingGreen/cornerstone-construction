@@ -54,10 +54,15 @@ The privacy policy and SMS terms are copied word for word. Have these reviewed:
 - [ ] Anthropic API key, with a spending limit set in its console
 - [ ] GitHub login for the blog editor (README, "Blog editor login")
 
+## Launch day
+
+- [ ] Set `SITE_LIVE` to `true` in Netlify and redeploy, or Google will not index the site. This also applies the production defaults: Sarah and the photo assessment turn off unless their flags are `true`.
+
 ## Final checks with real services
 
 Automated checks used stand ins for AI and email. Before launch, with approval:
 
+- [ ] Set `EMAIL_TEST` to `true` in Netlify and redeploy, so email works before launch
 - [ ] Send one real quote and one real Sarah lead, and confirm both reach info@architecturaldesign.construction
 - [ ] Try Sarah with a normal project, an emergency and a photo, and read her answers
 - [ ] Try the photo assessment with a few real damage photos

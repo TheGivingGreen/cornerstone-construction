@@ -48,7 +48,9 @@ Every setting is listed in [.env.example](.env.example). On Netlify, add them un
 | Variable | Needed for | Notes |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Page addresses | `https://cornerstone.construction` |
+| `SITE_LIVE` | Launch | Set to `true` on launch day, then redeploy. Until then the site is hidden from search engines and Google Analytics is off. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Quote form and Sarah alerts | The sender's domain must be verified in Resend |
+| `EMAIL_TEST` | Testing email before launch | Until `SITE_LIVE` is `true`, no email is sent unless this is `true` |
 | `LEAD_RECIPIENT` | Reference only | Alerts always go to info@architecturaldesign.construction. The address is fixed in `lib/email.ts`, and any other value is ignored. |
 | `ANTHROPIC_API_KEY`, `AI_MODEL` | Sarah and photo assessment | The model must support photos and tools. The default model requires 30 day data retention at Anthropic. |
 | `AI_DAILY_LIMIT` | Spending control | Total AI requests a day across all visitors |
@@ -62,7 +64,7 @@ Every setting is listed in [.env.example](.env.example). On Netlify, add them un
 2. Add the environment variables above.
 3. Pull requests get their own preview address. Previews are hidden from search engines and show draft posts.
 
-Netlify treats the `main` branch as production, even before the real domain is connected. Connecting cornerstone.construction is a separate step in the Pre Swap Checklist.
+Netlify treats the `main` branch as production, even before the real domain is connected. It stays hidden from search engines until `SITE_LIVE` is `true`. Connecting cornerstone.construction is a separate step in the Pre Swap Checklist.
 
 ### Where leads are kept
 

@@ -4,7 +4,10 @@ import type { Photo } from './images';
 /** The only address lead alerts may go to. No CC, no BCC, never read from a request. */
 export const LEAD_RECIPIENT = 'info@architecturaldesign.construction';
 
-export const emailConfigured = () => Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+/** Before launch, email stays off even if keys are present, unless EMAIL_TEST is "true". */
+export const emailConfigured = () =>
+  Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM) &&
+  (process.env.DEPLOY_CONTEXT !== 'prelaunch' || process.env.EMAIL_TEST === 'true');
 
 type Alert = {
   /** Repeating an id within a day does not send a second email. */
